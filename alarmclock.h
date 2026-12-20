@@ -152,4 +152,23 @@ public:
         if (alrm.empty())
             cerr << "\nthere is no alarms\n";
     }
+void saveAlarms() {
+    ofstream out("alarms.txt");                 
+    for (auto& x : alrm) {
+        out << x.second.label << " " << x.second.hours << " " << x.second.minutes << "\n";
+    }
+}
+
+void loadAlarms() {
+    ifstream in("alarmsss.txt");                  
+    string label;
+    int h, m;
+    while (in >> label >> h >> m) {             
+        if (h < currentH || (h == currentH && m <= currentM))
+            continue;                           
+        alarm a(label, h, m);
+        alrm[label] = a;                        
+        alarms.push(a);                         
+    }
+}
 };
